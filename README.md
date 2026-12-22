@@ -2,7 +2,7 @@
 
 Everything learnt so far across Claude sessions on GNB Property's AMC CRM work: client-money reconciliation, the AMC finance audit, and data migrations from Alto and AgentOS. Kept here so Graphify can index it and recall it in any session.
 
-Last updated: 22.12.2026.
+Last updated: 22.12.2026 (full sweep of all sessions, handovers and artifacts).
 
 ## Standing rules (from the user)
 
@@ -65,6 +65,50 @@ Folder: `OneDrive - GNB TECH SOFTWARE SOLUTIONS PVT LTD\agentos-harvester` (READ
 - **Counts**: 1,080 properties, 74 blocks, 5,965 tenancies (~3,900 Closed), 7,594 tenants, 294 landlords, 334 contractors, certificates 2,128 incl. retired, inspections 1,002, staff 159, reminders 1,127, maintenance jobs 20,271, applicants 11,053 (read by name letters past the 10,000 cap), keys 10,201 / bunches 4,564, 83 e-sign envelopes.
 - **Target template**: `Downloads\Telegram Desktop\Analysis_Report.V1.xlsx` — 41 modules GNB imports into AMC ("Analysis Report") and AMC fields per module ("Lists_Clean"); "Agility Accommodation" sheet is an earlier AgentOS export of the same agency showing what was missed then (media, letting notes, viewings, offers, audit trail, communications). Build one file per module in that order with those field names, plus a filled Analysis Report.
 - **Migration pack** (`output/migration_pack/AgentOS_to_AMC_migration.xlsx`): landlords, properties, tenancies, tenants, contractors, certificates, opening balances (cut-over date to agree), other documents, notes & communications (full email/SMS text in CSV), appointments, checklists, key movements, addresses, AML/ID, maintenance jobs, rooms, balances, applicants, reminders, inspections, other tabs. `files/` sorted per property and person (hard links), photos full size. Email attachments not downloaded.
+
+---
+
+## 5. Who and where
+
+- **User:** Robin (Edward Paul Robinson), product & operations at GNB Property, Chennai. AMC = Agency Management Console, CRM for ~1,000 UK letting/estate agencies; partner/public name Acquaint Cloud. His corrections about AMC have always been right — treat them as authoritative. Style: to the point, tables and bullets.
+- **Team:** Alfiya, Arindam, Chandra, Madhan Manohar, Meena, Mikael (AM, QA), Naveen, Nishandh, Peter, Prasanth, Saby (team lead/SME), Sajith, Suhail.
+- **Boards:** production `<agency>.gnbproperty.com/admin`, dev `<agency>.devs.gnbproperty.com/admin`. Dev boards used: tetra, costello, leonards, lrss, ladi, cribs, addison, ad2, mrc, g8property, dave, luxe.
+- **Knowledge on disk:** `C:\Users\GNB - 0016\claude memory\corpus` (handovers, knowledge, code, skills) and handovers in Downloads.
+
+## 6. Client-money rules (apply to every report)
+
+- `pot(D) = Σ dated state changes WHERE date <= D`. No snapshots in dated reports; test at today / past month end / before any data.
+- Zero tolerance; never adjust to pass; negatives gross, never netted or floored; residual reported, never hidden.
+- No client PII in deliverables; UK locale; formula-driven workbooks; don't "fix" configured settings; deleting live client-money records needs Robin's sign-off; label coverage and derivation on every figure.
+- Accounts Total Report: Property Balance is the parent (Landlord/Agency/Contractor are inside it); expected bank = Property + Unallocated + Tenant + Offer Progression + Float; never use the Total column; DPS deposits excluded. The CRM reconciliation flag is the only authority; matching only proposes.
+
+## 7. Client-money projects
+
+- **CMP report engine** (Sep 2026, LRSS dev) — trial balance, client account report, discrepancy schedule for any client at any date. Handovers CMP_project_handover.md, CMP_reporting_handover.md.
+- **Trial balance v2 Changes 1–42** (Oct 2026, HANDOVER_cmp_trial_balance_29oct.md). Writable: trial_balance_v2.php, load_trial_balance_report_v2.php (+ date-filter only in office_ledger.php, expenses_report.php, include_deposit_report.php); clients_account_report_v3.php not authorised. Deposit status 0–5 (Pending, Received, Transferred, Return initiated, Transfer To Letting, Settled).
+- **Trial balance performance** (cribs dev, Dec 2026): 120s proxy timeouts; N+1 fixed; first-line log, SHOW FULL PROCESSLIST, KILL QUERY only on SELECTs > 300s after Robin approves the list; nginx 300s not 0.
+- **Costello / SLD** (12nov handover): Costello period 30.04–29.10.2026 only; pending £39,537.01 vs CRM £21,947.84, £17,589.17 unexplained; £16,744.90 pre-period ownership open.
+- **Light Intervention** monthly tool (May 2025–Jul 2026): legally sensitive, never say "court"; derive from dated property statements; Bengough £750 retained per property; need real Barclays statement.
+- **LRSS variance tool v10** and **Statement Reconciler v3.22**: one portfolio per run, same-moment exports, regression-test on real files, never rebuild from memory.
+- **EFT/BACS fix** (addison dev): `Downloads\eft_bacs_fix.md` — atomic pay + BACS flag, already-paid items flagged for BACS, sort-code cleaning, read-only clean-up query.
+- **Finance audit later round** (Costello 688): NRL refund with no tax withheld accepted (Critical, spec 9t); totals 30 Critical / 29 High / 18 Medium.
+- **Rent period check:** SELECT-only prompt flags too few/too many days and duplicates (e.g. R197050, 51 days on monthly).
+
+## 8. Sales
+
+- **Sales Progression v2 + Sale Pipeline** (spec v121): pipeline = Under Offer, SSTC, Exchanged only; Completed leaves pipeline; portal push user-confirmed; conditional milestones (probate, management pack, survey); cash hides mortgage milestones; health Overdue / Needs Attention (14 days) / On Track; "Vendor" not "Seller"; Memorandum of Sale separate from Generate Letter; Funding type on Add Offer; Robin's milestone order corrections.
+- **Automation regression** (tetra, 08.12.2026): 12 pass / 5 fail — unreviewed sales chased, wrong chase counts, exchanged sales chased, no weekly updates; receivables #16692–#16695 need voiding.
+- **Full QA** (22.12.2026): artifact "Tetra sales module – QA test report", 70 items in Missing / Built-not-working / Bugs, each Where / Steps / Expected / Actual.
+- **Progression redesign** (mrc dev): favourite variation 4 "workflow" stage map; **Smart offer progression prototype** artifact turns a client checklist into checks, diary tasks and automations.
+
+## 9. Prototypes and other work
+
+- **RRA Phase 2 / PRS Database:** `Downloads\AMC RRA Phase 2\` prototype (20 tests) + report; reuses Country, Council, Property Type, Tenure, Bills included, Bulk Emails; adds landlord DOB/address, acting-under-capacity, licences, registrations, ombudsman complaints; draft regs, regional opening 15.12.2026 → 15.09.2027.
+- **Design rule:** replicate real AMC pages page by page, AMC CSS/classes, tag NEW/EXTENDED/EXISTING, no AI slop.
+- **Stationery & Branding setting** (tetra): website + logo → invoices, statements, documents, reports; window cards/brochures excluded; email signatures (image or branded).
+- **Property onboarding** v9/v10, **Inspections** v2 (Saby; never auto-merge legacy duplicates), **PropCare** portals, **KPI Reporting Centre** (g8property; never delete files; fixed md5 on kpi_performance_report.php), **Development Pipeline** app, **Template Auto-Builder** (Scan mode).
+- **Reviews:** CalendarAPI (rotate leaked .env secrets; launch one-way sync); **AMC ticket report** for head of ops; **Acquaint Cloud Integrations PDF**.
+- **Reports for developers:** only bugs and not-built items.
 
 ## Open decisions / to-dos
 
