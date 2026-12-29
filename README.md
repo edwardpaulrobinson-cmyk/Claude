@@ -2,7 +2,7 @@
 
 Everything learnt so far across Claude sessions on GNB Property's AMC CRM work: client-money reconciliation, the AMC finance audit, and data migrations from Alto and AgentOS. Kept here so Graphify can index it and recall it in any session.
 
-Last updated: 22.12.2026 (full sweep of all sessions, handovers and artifacts).
+Last updated: 29.12.2026 (rent guarantee report added; full sweep of all sessions was 22.12.2026).
 
 ## Standing rules (from the user)
 
@@ -110,9 +110,21 @@ Folder: `OneDrive - GNB TECH SOFTWARE SOLUTIONS PVT LTD\agentos-harvester` (READ
 - **Reviews:** CalendarAPI (rotate leaked .env secrets; launch one-way sync); **AMC ticket report** for head of ops; **Acquaint Cloud Integrations PDF**.
 - **Reports for developers:** only bugs and not-built items.
 
+## 10. Rent guarantee report (29.12.2026)
+
+Prototype from a client's mock-up, read only from the xchange and upper dev boards: `Downloads\rent-guarantee-report\index.html` (Report and Build notes), with `HANDOVER.md` beside it. All figures are dev board figures to 29.12.2026; check live before raising with a client.
+
+- **How guaranteed rent works:** Edit property holds Guarantee Rent, amount, frequency and payment day. It creates RG rows on the landlord statement, where landlord-borne expenses are deducted. The property ledger shows the money actually paid.
+- **Agency income (Robin's decision):** rent received + other money in + charges to the landlord − guaranteed rent due − all expenses paid − non-resident landlord tax held. Money moved to the agency is neither a cost nor the income figure. Do not add "Agency Commission" rows: they are already in the gap between the landlord charge and the job cost.
+- **Other decisions:** return = agency income ÷ guaranteed rent for now (it is not a true yield; the client's 6.22% formula is unknown). Opens on money received. Guaranteed rent counts in full on its due date. Rooms are counted only for the HMO category. New reports follow the KPI dashboard style.
+- **Agency statement fault:** it credits all rent and never takes off the guaranteed rent. GNB will correct it.
+- **Too much moved to the agency:** 29 of 105 guaranteed properties. The property list and amounts are in Build notes.
+- **Current report faults:** transfers to the agency counted as spending; property search ignored; ended tenancy loses its room; no receipt dates; supplier and transaction number blank; expenses marked Paid can be missing from the ledger.
+
 ## Open decisions / to-dos
 
 - Leonards: items listed in section 1.
 - Finance audit: £0.77 landlord payment restore decision; remaining Round 6 untested endpoints; fix-prompt specs (9m, 9p, …).
 - Alto: cut-over and VAT rules sign-off before any money is loaded.
 - AgentOS/LADI: cut-over date for opening balances; user to import the pack.
+- Rent guarantee report: client's yield formula; check the 29 over-moved properties on the live boards; data queries in Build notes.
